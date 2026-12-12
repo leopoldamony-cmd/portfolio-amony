@@ -477,7 +477,7 @@ discord.addEventListener('click', async () => {
   }, 2200);
 });
 
-const sections = ['travaux', 'competences', 'tarifs', 'contact']
+const sections = ['travaux', 'gestion', 'competences', 'tarifs', 'contact']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const navLinks = [...document.querySelectorAll('.nav-link')];
