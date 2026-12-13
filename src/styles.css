@@ -2198,3 +2198,164 @@ dialog::backdrop { background: rgba(8, 24, 70, 0.92); }
 .lb .flag, #lb-flag { color: #D8CABC; }
 .form-card h2 { margin-top: 0.9rem; }
 
+
+
+/* =====================================================================
+   Correctifs et ajouts (déc. 2026)
+   ===================================================================== */
+@keyframes force-visible { to { visibility: visible; } }
+html:not(.ready) body { animation: force-visible 0s linear 2.5s forwards; }
+
+/* Hero : hauteur plafonnée (jamais plus haut que 56rem, même sur une très grande fenêtre) */
+.hero {
+  min-height: clamp(44rem, 100svh, 56rem);
+  max-height: 64rem;
+}
+@media (max-width: 899px) {
+  .hero { min-height: clamp(40rem, 100svh, 56rem); }
+}
+
+/* ----- Colonne latérale continue (bureau) ----- */
+.page-shell { position: relative; }
+.page-rail { display: none; }
+@media (min-width: 900px) {
+  .page-rail {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3.4rem;
+    background: #FAF0E4;
+    border-right: 1px solid rgba(2, 46, 141, 0.4);
+    color: #022E8D;
+  }
+  .page-shell > main { padding-left: 3.4rem; }
+  .hero-rail { display: none; }
+  .hero-content { margin-left: clamp(2rem, 5vw, 5rem); }
+  .rail-seg { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .rail-s1 { height: clamp(44rem, 100svh, 56rem); flex: none; background: #FAF0E4; }
+  .rail-s2 { flex: 1.5 1 0; background: #022E8D; color: #FAF0E4; }
+  .rail-s3 { flex: 1 1 0; background: #FAF0E4; color: #022E8D; border-top: 0; }
+  .rail-star { width: 1.5rem; height: 1.5rem; margin-top: calc(var(--nav-h) + 1.1rem); flex: none; }
+  .rail-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .rail-s1 .rail-label { margin: auto 0; padding-top: 1rem; }
+  .rail-sticky { position: sticky; top: calc(50vh - 9rem); margin-top: 2rem; }
+  .rail-s3 .rail-sticky { top: calc(50vh - 8rem); }
+  .rail-end { margin-top: auto; padding: 1rem 0 1.4rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; color: #022E8D; }
+  .rail-globe { width: 1.3rem; height: 1.3rem; }
+  .rail-barcode { width: 1rem; height: 2.6rem; }
+}
+
+/* ----- Carte Free Fantasy World ----- */
+a.card { text-decoration: none; color: var(--jp-ink); }
+a.card:hover { color: var(--jp-ink); }
+.ffw-media { position: relative; background: #022E8D; overflow: hidden; min-height: 220px; display: block; }
+.ffw-art { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.2rem, 3vw, 2.4rem); color: #FAF0E4; }
+.ffw-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(250, 240, 228, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 240, 228, 0.09) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,0.25) 70%, transparent 100%);
+  mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,0.25) 70%, transparent 100%);
+}
+.ffw-art::before {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 22%;
+  width: clamp(3.5rem, 9vw, 7rem);
+  aspect-ratio: 1;
+  background: #D8CABC;
+  box-shadow: calc(clamp(3.5rem, 9vw, 7rem) * -0.5) calc(clamp(3.5rem, 9vw, 7rem) * 0.5) 0 #132F70, calc(clamp(3.5rem, 9vw, 7rem) * 0.5) calc(clamp(3.5rem, 9vw, 7rem) * -0.5) 0 rgba(250, 240, 228, 0.9);
+  opacity: 0.9;
+}
+.ffw-big { position: relative; display: flex; flex-direction: column; font-family: var(--cond); text-transform: uppercase; line-height: 0.88; font-size: clamp(3.4rem, 8.4vw, 7.4rem); color: #FAF0E4; letter-spacing: 0.005em; }
+.ffw-big span:nth-child(2) { color: #D8CABC; }
+.ffw-tags { position: relative; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ffw-tags span { border: 1px solid rgba(250, 240, 228, 0.6); padding: 0.28rem 0.6rem; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #FAF0E4; }
+.card-ffw .flag { color: var(--jp-ink); font-weight: 700; }
+
+/* ----- Déroulement : étapes + cercle ----- */
+.process { display: grid; gap: 2.5rem; align-items: center; margin-top: 0.5rem; }
+.process-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.p-step {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  align-items: start;
+  gap: 0.6rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(2, 46, 141, 0.28);
+  outline: none;
+  transition: background 0.25s ease;
+}
+.p-step:last-child { border-bottom: 1px solid rgba(2, 46, 141, 0.28); }
+.p-num { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 2.6rem; line-height: 0.9; color: #022E8D; letter-spacing: -0.02em; transition: transform 0.3s ease; }
+.p-step h3 { font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #022E8D; margin: 0.25rem 0 0.4rem; line-height: 1.35; }
+.p-step p { color: #132F70; font-size: 0.98rem; line-height: 1.55; margin: 0; }
+.process[data-active="1"] .p-step[data-step="1"],
+.process[data-active="2"] .p-step[data-step="2"],
+.process[data-active="3"] .p-step[data-step="3"] { background: rgba(216, 202, 188, 0.28); }
+.process[data-active="1"] .p-step[data-step="1"] .p-num,
+.process[data-active="2"] .p-step[data-step="2"] .p-num,
+.process[data-active="3"] .p-step[data-step="3"] .p-num { transform: translateX(6px); }
+.process-wheel { width: min(100%, 26rem); margin: 0 auto; }
+.process-wheel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.process-wheel .seg { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); cursor: default; }
+.process[data-active="1"] .seg-1,
+.process[data-active="2"] .seg-2,
+.process[data-active="3"] .seg-3 { transform: translate(var(--tx), var(--ty)); }
+@media (min-width: 900px) {
+  .process { grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
+}
+@media (max-width: 899px) { .process-wheel { margin-top: 1rem; width: min(100%, 20rem); } }
+.steps { display: none; }
+
+/* ----- Pied de page façon référence ----- */
+.site-footer { padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4.5rem) 1.6rem; }
+.foot-grid { display: grid; gap: 2rem; align-items: center; max-width: 1280px; margin: 0 auto; }
+.foot-left { display: grid; gap: 1rem; }
+.foot-title { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.15; color: #FAF0E4; max-width: 18rem; }
+.foot-text { color: #D6DCEE; font-size: 0.95rem; line-height: 1.6; max-width: 24rem; }
+.foot-contact { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.foot-contact li { display: flex; align-items: center; gap: 0.7rem; color: #FAF0E4; font-size: 0.95rem; }
+.foot-contact svg { width: 1.15rem; height: 1.15rem; flex: none; color: #D8CABC; }
+.foot-contact a { color: #FAF0E4; text-decoration: none; }
+.foot-contact a:hover { text-decoration: underline; }
+.foot-script {
+  font-family: var(--script);
+  color: #FAF0E4;
+  font-size: clamp(4.2rem, 11vw, 9.5rem);
+  line-height: 0.92;
+  text-align: left;
+  padding-bottom: 0.1em;
+}
+.site-footer .footer-row { max-width: 1280px; margin-left: auto; margin-right: auto; }
+@media (min-width: 900px) {
+  .foot-grid { grid-template-columns: minmax(17rem, 0.8fr) 1.5fr; gap: 3rem; }
+  .foot-script { text-align: right; }
+}
+
+/* ----- Essaim de curseurs ----- */
+.cursor-swarm { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+@media (prefers-reduced-motion: reduce) { .cursor-swarm { display: none; } }
+
+.rail-track { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.rail-s3 .rail-track .rail-sticky { margin-top: 2rem; }
+@media (max-width: 699px) {
+  .ffw-media { min-height: 17.5rem; }
+  .ffw-big { font-size: clamp(3rem, 15vw, 4.4rem); }
+}

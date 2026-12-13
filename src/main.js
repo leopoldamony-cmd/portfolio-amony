@@ -1,3 +1,5 @@
+import { initSwarm } from './swarm.js';
+
 const LANG_KEY = 'amony-lang';
 const reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileMq = window.matchMedia('(max-width: 767px)');
@@ -181,6 +183,11 @@ function visibleCards() {
   return cards.filter((card) => !card.hidden);
 }
 
+// La lightbox ne concerne que les cartes-boutons (la carte Free Fantasy World est un lien vers l'étude de cas).
+function lbCards() {
+  return visibleCards().filter((card) => card.tagName === 'BUTTON');
+}
+
 function updateCount() {
   const n = visibleCards().length;
   countEl.textContent = ui[lang()].count(n);
@@ -227,13 +234,13 @@ let lbIndex = 0;
 let lastFocus = null;
 
 function currentVariants() {
-  const card = visibleCards()[lbIndex];
+  const card = lbCards()[lbIndex];
   if (!card || !card.dataset.variants) return [];
   return card.dataset.variants.split('|');
 }
 
 function fillLightbox() {
-  const list = visibleCards();
+  const list = lbCards();
   const card = list[lbIndex];
   if (!card) return;
   const img = card.querySelector('img');
@@ -258,7 +265,7 @@ function fillLightbox() {
 }
 
 function openLightbox(card) {
-  const list = visibleCards();
+  const list = lbCards();
   lbIndex = Math.max(0, list.indexOf(card));
   lastFocus = document.activeElement;
   fillLightbox();
@@ -266,13 +273,14 @@ function openLightbox(card) {
 }
 
 function stepLightbox(delta) {
-  const list = visibleCards();
+  const list = lbCards();
   if (!list.length) return;
   lbIndex = (lbIndex + delta + list.length) % list.length;
   fillLightbox();
 }
 
 cards.forEach((card) => {
+  if (card.tagName !== 'BUTTON') return;
   card.addEventListener('click', () => openLightbox(card));
 });
 
@@ -477,14 +485,32 @@ sections.forEach((section) => sectionWatch.observe(section));
 
 if (!reduceMq.matches && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('motion');
+  // Reveal robuste : les blocs très hauts (projets + showreel) ne doivent jamais rester invisibles.
+  const pending = new Set(document.querySelectorAll('.reveal'));
+  const show = (el) => { el.classList.add('is-in'); pending.delete(el); };
+  const sweep = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    pending.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0) show(el);
+    });
+  };
   const revealWatch = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
+      show(entry.target);
       revealWatch.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => revealWatch.observe(el));
+  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+  pending.forEach((el) => revealWatch.observe(el));
+  let sweepTick = 0;
+  const queueSweep = () => { if (!sweepTick) sweepTick = requestAnimationFrame(() => { sweepTick = 0; sweep(); }); };
+  window.addEventListener('scroll', queueSweep, { passive: true });
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', queueSweep);
+  sweep();
+  // Filet de sécurité : si quelque chose a bloqué, tout s'affiche après 4 s.
+  setTimeout(() => pending.forEach((el) => show(el)), 4000);
 }
 
 try {
@@ -495,3 +521,19 @@ try {
 } finally {
   document.documentElement.classList.add('ready');
 }
+
+
+// Déroulement : survol / focus d'une étape = segment du cercle mis en avant (et inversement)
+const processEl = document.querySelector('.process');
+if (processEl) {
+  const setActive = (n) => processEl.setAttribute('data-active', String(n));
+  processEl.querySelectorAll('[data-step]').forEach((node) => {
+    const n = node.getAttribute('data-step');
+    node.addEventListener('pointerenter', () => setActive(n));
+    node.addEventListener('pointerleave', () => setActive(0));
+    node.addEventListener('focus', () => setActive(n));
+    node.addEventListener('blur', () => setActive(0));
+  });
+}
+
+initSwarm();
