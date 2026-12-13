@@ -1230,3 +1230,14 @@ html.motion .reveal {
 
 /* Generic cards: subtle hover on prices */
 .price:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35); }
+
+/* ---------- Stronger typography (proposal A, Dec 2026) ---------- */
+h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); letter-spacing: -0.04em; line-height: 1.02; }
+.h1-name { letter-spacing: -0.05em; }
+.kicker { letter-spacing: 0.2em; }
+.sec-head { margin-bottom: 2.4rem; }
+.lede { font-size: 1.08em; }
+.gallery { column-gap: 1.25rem; }
+.card { margin-bottom: 1.25rem; border-radius: 20px; }
+.card-body { padding: 1rem 1.1rem 1.15rem; }
+.card-title { font-size: 1.22rem; }
