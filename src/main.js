@@ -141,7 +141,7 @@ function markReel() {
 
 function setupReel() {
   const mobile = mobileMq.matches;
-  const src = mobile ? 'video/showreel-9x16.mp4' : 'video/showreel-16x9.mp4';
+  const src = mobile ? 'video/showreel-9x16.mp4?v=2' : 'video/showreel-16x9.mp4?v=2';
   const poster = mobile ? 'video/poster-9x16.jpg' : 'video/poster-16x9.jpg';
   if (reel.dataset.src === src) return;
   const playing = !reel.paused && !reel.ended && reel.currentTime > 0;
