@@ -195,6 +195,7 @@ cards.forEach((card) => {
   if (!img) return;
   const ratio = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
   if (ratio < 0.95) card.classList.add('is-portrait');
+  if (/logo/i.test(img.getAttribute('src') || '')) card.classList.add('is-logo');
   card.style.setProperty('--ar', Math.min(1.6, Math.max(1, ratio)).toFixed(3));
 });
 layoutRows();
