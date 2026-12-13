@@ -1621,3 +1621,166 @@ a:hover { color: #E3CDAA; }
 }
 
 :root { --jp-ink: #3A241A; --jp-c1: #D4B896; --jp-c2: #BE8760; --jp-c3: #E0C9A8; }
+
+
+/* =====================================================================
+   WAOUH : une seule famille chaude (noir chaud, crème, sable, terracotta)
+   ===================================================================== */
+:root {
+  --cream: #F4EFE7;
+  --ink: #3A241A;
+  --sand: #D4B896;
+  --terra: #BE8760;
+  --accent-on-cream: #9A6238;
+  --muted-on-cream: #5E4A3E;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+/* Titres : sans fin et serrée + accent serif italique */
+h2 {
+  font-weight: 500;
+  font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+h2 .accent, .accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-size: 1.12em;
+  color: var(--sand);
+}
+.h1-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9.2vw, 6.2rem);
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+  margin-top: 0.06em;
+}
+.h1-name { font-weight: 700; letter-spacing: -0.055em; }
+.kicker { color: var(--sand); }
+.kicker::before { background: var(--sand); height: 1px; }
+.sec-head { margin-bottom: 2.6rem; }
+.lede { max-width: 36rem; }
+
+/* Rythme : sections sombres, une section crème (projets), un bandeau sable (contact) */
+main > section + section { box-shadow: none; }
+main > section + section::before { opacity: 0.6; }
+#competences, #deroulement { background: #1B1613; }
+#tarifs { background: transparent; }
+#gestion { background: transparent; }
+#competences, #tarifs, #deroulement, #gestion, #contact, #projet { padding-block: clamp(4.5rem, 9vw, 7rem); }
+.skill, .price, .step, .pay, .form-card, .contact-card, .bring li, .roles article, .case, .contact-btn {
+  background: rgba(244, 239, 231, 0.03);
+  border-color: rgba(244, 239, 231, 0.12);
+}
+.skill:hover, .price:hover, .contact-btn:hover { border-color: var(--sand); background: rgba(212, 184, 150, 0.07); }
+.price-value, .step-num, .method-num { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--sand); letter-spacing: -0.01em; }
+.price-value { font-size: clamp(2.2rem, 3.4vw, 2.9rem); }
+.step-num, .method-num { font-size: 2.1rem; line-height: 1; }
+.tool-list.tool-list-all li { background: rgba(244, 239, 231, 0.03); border-color: rgba(244, 239, 231, 0.12); }
+.tool-list.tool-list-all li:hover { border-color: var(--sand); }
+.tool-icon { color: var(--sand); fill: currentColor; }
+.btn-primary { background: var(--sand); color: #171412; }
+.btn-primary:hover { background: #E3CDAA; }
+
+/* ----- Projets : section crème comme Jean-Pierre ----- */
+#travaux {
+  background: var(--cream);
+  color: var(--ink);
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+#travaux::before { display: none; }
+.work-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.work-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(58, 36, 26, 0.28);
+}
+.work-meta .kicker { color: var(--ink); }
+.work-meta .kicker::before { background: var(--ink); }
+.sec-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-on-cream);
+  text-align: right;
+}
+.work-title { display: grid; gap: 1.5rem; margin-top: clamp(2rem, 5vw, 4rem); }
+.work-title h2 {
+  color: var(--ink);
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+.work-title h2 .accent { display: block; color: var(--accent-on-cream); font-size: 1.1em; }
+.work-title .lede { color: var(--muted-on-cream); margin: 0; max-width: 24rem; font-size: 0.98rem; line-height: 1.6; }
+@media (min-width: 900px) {
+  .work-title { grid-template-columns: 1fr minmax(16rem, 24rem); align-items: end; gap: 3rem; }
+}
+#travaux .filter {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(58, 36, 26, 0.35);
+}
+#travaux .filter:hover:not([aria-pressed="true"]) { background: rgba(58, 36, 26, 0.07); border-color: var(--ink); }
+#travaux .filter[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+#travaux .result-count { color: var(--muted-on-cream); }
+#travaux #result-empty { color: var(--muted-on-cream); }
+#travaux .reel-feature { color: var(--text); margin-bottom: 3rem; box-shadow: 0 30px 70px rgba(58, 36, 26, 0.28); }
+#travaux .reel-feature .kicker { color: var(--sand); }
+#travaux .reel-feature .kicker::before { background: var(--sand); }
+#travaux .reel-feature .lede { color: var(--muted); }
+#travaux .cta-band { color: var(--text); margin-top: 1.5rem; }
+.card-caption { max-width: 21rem; line-height: 1.55; }
+@media (min-width: 701px) { .card-caption { max-width: 22rem; } }
+.card:hover .card-title { transform: none; }
+
+/* ----- Bandeau final : sable plein, texte encre ----- */
+.final-cta {
+  background: var(--sand);
+  color: var(--ink);
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+.final-cta::before { display: none; }
+.final-cta-inner { background: none; border: 0; box-shadow: none; padding: 0; }
+.final-cta-inner::before { display: none; }
+.final-cta .kicker { color: var(--ink); }
+.final-cta .kicker::before { background: var(--ink); }
+.final-cta h2 { color: var(--ink); font-size: clamp(2.6rem, 7vw, 5.6rem); letter-spacing: -0.055em; line-height: 0.94; }
+.final-cta h2 .accent { color: #6E3A20; display: block; }
+.final-cta-text { color: #4A3025; }
+.final-cta .btn-primary { background: var(--ink); color: var(--cream); }
+.final-cta .btn-primary:hover { background: #2A180F; color: var(--cream); }
+.final-cta-mail { color: var(--ink); }
+.final-cta-mail .final-cta-addr { color: var(--ink); border-bottom: 1px solid rgba(58, 36, 26, 0.5); }
+.final-cta :focus-visible { box-shadow: 0 0 0 3px rgba(58, 36, 26, 0.45); }
+
+/* Formulaire et contact */
+.form-card { background: rgba(244, 239, 231, 0.03); }
+.contact-name { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.9rem; letter-spacing: -0.01em; }
+
+.final-cta-inner { -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+.final-cta-mail { border-bottom-color: rgba(58, 36, 26, 0.35); }
+.final-cta-mail:hover, .final-cta-mail:hover .final-cta-addr { color: #2A180F; border-bottom-color: var(--ink); }
+
+
+.contact-name { font-family: var(--font-display); font-style: normal; font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; }
+.work-title h2 { font-size: clamp(2.7rem, 6.6vw, 5.9rem); }
+.work-title h2 .accent { font-size: 1.04em; letter-spacing: -0.02em; }
+@media (min-width: 900px) { .work-title { grid-template-columns: minmax(0, 1fr) 21rem; } }
+
+
+@media (max-width: 600px) {
+  .work-meta { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  .work-meta .kicker::before { display: none; }
+  .sec-tag { text-align: left; }
+}
+
