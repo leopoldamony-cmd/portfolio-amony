@@ -2359,3 +2359,59 @@ a.card:hover { color: var(--jp-ink); }
   .ffw-media { min-height: 17.5rem; }
   .ffw-big { font-size: clamp(3rem, 15vw, 4.4rem); }
 }
+
+/* ===== Portrait : variante B (portrait rond posé sur le cercle sable du hero) ===== */
+.hero-portrait { position: relative; margin: 0; z-index: 2; }
+.hero-portrait picture { display: block; width: 100%; height: 100%; }
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #0A0A14;
+  box-shadow: 0 0 0 2px #022E8D, 0 18px 40px -22px rgba(19, 47, 112, 0.55);
+}
+.portrait-back {
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(2, 46, 141, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.hero-content { order: 1; }
+.hero-portrait { order: 2; align-self: center; }
+.hero .art-mono-wrap { display: none; }
+@media (min-width: 900px) {
+  .hero { display: block; }
+  .hero-content { position: relative; z-index: 3; }
+  .hero-portrait {
+    position: absolute;
+    z-index: 2;
+    right: clamp(3rem, 7vw, 7.5rem);
+    top: 52%;
+    width: clamp(18rem, 27vw, 25rem);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+  }
+  .art-stripes { width: clamp(3rem, 5vw, 5rem); }
+}
+
+/* mobile B : portrait rond sous les boutons */
+@media (max-width: 899px) {
+  .hero { padding-top: calc(var(--nav-h) + 4.6rem); padding-bottom: 2.4rem; min-height: 0; }
+  .hero-portrait { width: min(56vw, 13.5rem); aspect-ratio: 1; margin: 1.8rem auto 0.6rem; }
+  .portrait-back { inset: -9px; }
+}
+@media (max-width: 420px) {
+  .hero { padding-bottom: 2rem; }
+  .hero-portrait { width: 11.5rem; margin-top: 1.5rem; }
+}
+@media (max-width: 374px) {
+  .hero { padding-top: calc(var(--nav-h) + 3.9rem); }
+  .hero-rule { margin: 1.1rem 0 0.8rem; }
+  .alias { margin-top: 0.7rem; }
+  .hero-actions { margin-top: 0.6rem; }
+  .hero-portrait { width: 10.5rem; margin-top: 1.2rem; }
+}
