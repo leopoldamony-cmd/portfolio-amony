@@ -187,6 +187,18 @@ function updateCount() {
   emptyEl.hidden = n !== 0;
 }
 
+function layoutRows() {
+  visibleCards().forEach((card, i) => card.classList.toggle('flip', i % 2 === 1));
+}
+cards.forEach((card) => {
+  const img = card.querySelector('.card-media img');
+  if (!img) return;
+  const ratio = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
+  if (ratio < 0.95) card.classList.add('is-portrait');
+  card.style.setProperty('--ar', Math.min(1.6, Math.max(1, ratio)).toFixed(3));
+});
+layoutRows();
+
 document.querySelector('.filters').addEventListener('click', (event) => {
   const btn = event.target.closest('[data-filter]');
   if (!btn) return;
@@ -197,6 +209,7 @@ document.querySelector('.filters').addEventListener('click', (event) => {
   cards.forEach((card) => {
     card.hidden = filter !== 'all' && card.dataset.cat !== filter;
   });
+  layoutRows();
   updateCount();
   if (dialog.open) dialog.close();
 });
