@@ -429,7 +429,7 @@ body.nav-lock { overflow: hidden; }
 
 /* Showreel */
 .reel-wrap {
-  width: fit-content;
+  width: min(100%, 420px);
   max-width: 100%;
   margin: 1.5rem auto 0;
   padding: 1px;
@@ -668,7 +668,66 @@ body.nav-lock { overflow: hidden; }
 .case-tools { margin-top: 1.6rem; }
 .tools { margin-top: 2.5rem; }
 .tool-group + .tool-group { margin-top: 1.25rem; }
-.tool-group h3 { font-size: 1.05rem; margin-bottom: 0.65rem; }
+.tool-group h3, .tools .sec-head h3 { font-size: 1.05rem; margin-bottom: 0.65rem; }
+.tools .sec-head h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); margin-top: 0.55rem; margin-bottom: 0; }
+.tool-list.tool-list-all {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.tool-list.tool-list-all li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, rgba(0, 200, 255, 0.28), rgba(122, 44, 255, 0.22)) border-box;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.tool-list.tool-list-all li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.45);
+  flex: none;
+}
+.tool-list.tool-list-all li:hover {
+  background:
+    linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+    linear-gradient(135deg, rgba(0, 200, 255, 0.8), rgba(122, 44, 255, 0.7)) border-box;
+}
+@media (min-width: 700px) {
+  .tool-list.tool-list-all { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .tool-list.tool-list-all { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Showreel inside Projets */
+.reel-feature {
+  margin: 0 0 2.5rem;
+  padding: 1.25rem 1rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background:
+    radial-gradient(700px 260px at 0% 0%, rgba(0, 200, 255, 0.10), transparent 60%),
+    radial-gradient(700px 260px at 100% 100%, rgba(122, 44, 255, 0.12), transparent 60%),
+    var(--surface);
+}
+.reel-feature .sec-head { margin-bottom: 0.25rem; text-align: center; }
+.reel-feature .kicker { justify-content: center; }
+.reel-feature h3 { margin-top: 0.55rem; font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
+.reel-feature .lede { margin-inline: auto; }
+.reel-feature .reel-wrap { margin-top: 1.25rem; }
+@media (min-width: 700px) {
+  .reel-feature { padding: 2rem 2rem 1.75rem; }
+}
 .tool-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tool-list li {
   padding: 0.45rem 0.8rem;
@@ -1067,3 +1126,107 @@ html.motion .reveal.is-in { opacity: 1; transform: none; }
   html.motion .reveal { opacity: 1 !important; transform: none !important; }
   #hero-video { display: none !important; }
 }
+
+/* ---------- Polish (Dec 2026) ---------- */
+/* Softer transitions between sections: hairline that fades at both ends */
+main > section + section {
+  box-shadow: none;
+  position: relative;
+}
+main > section + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px, calc(100% - 2.5rem));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 18%, rgba(122, 44, 255, 0.45) 50%, var(--border) 82%, transparent);
+  pointer-events: none;
+}
+
+/* Typography hierarchy */
+h2 { letter-spacing: -0.03em; }
+.sec-head { margin-bottom: 2rem; }
+.lede { line-height: 1.65; }
+
+/* Nav: animated underline */
+@media (min-width: 900px) {
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="location"]::after { transform: scaleX(1); }
+}
+
+/* Hero: gentle settle of the static visual */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-media img { animation: hero-settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes hero-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+/* Project cards: lift, glow and a "view" cue on hover */
+.card { position: relative; }
+.card-media { position: relative; }
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 20, 0.55));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.card:hover .card-media::after,
+.card:focus-visible .card-media::after { opacity: 1; }
+.card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 200, 255, 0.18);
+  transform: translateY(-5px);
+}
+.card-title { transition: color 0.25s ease; }
+.card:hover .card-title { color: var(--primary-hover); }
+
+/* Filters: soft hover fill */
+.filter { transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease; }
+.filter:hover:not([aria-pressed="true"]) { background: rgba(0, 200, 255, 0.08); }
+
+/* Featured showreel inside Projets */
+.reel-feature {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.reel-feature::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.8), rgba(230, 43, 208, 0.7), transparent);
+}
+.reel-feature .reel-wrap { box-shadow: 0 24px 60px rgba(122, 44, 255, 0.22); }
+.reel-note { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+/* Scroll reveal: slightly longer, softer */
+html.motion .reveal {
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Generic cards: subtle hover on prices */
+.price:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35); }

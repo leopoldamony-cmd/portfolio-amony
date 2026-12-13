@@ -129,37 +129,6 @@ document.querySelectorAll('[data-set-lang]').forEach((btn) => {
   });
 });
 
-const heroVideo = document.getElementById('hero-video');
-
-function setupHero() {
-  if (reduceMq.matches) {
-    heroVideo.removeAttribute('src');
-    heroVideo.hidden = true;
-    return;
-  }
-  const mobile = mobileMq.matches;
-  const src = mobile ? 'video/loop-9x16.mp4' : 'video/loop-16x9.mp4';
-  const poster = mobile ? 'img/hero-mobile_1080x1350.jpg' : 'img/hero-desktop_1920x1080.jpg';
-  heroVideo.hidden = false;
-  if (heroVideo.dataset.src !== src) {
-    heroVideo.dataset.src = src;
-    heroVideo.poster = poster;
-    heroVideo.src = src;
-  }
-  heroVideo.muted = true;
-  const play = heroVideo.play();
-  if (play) play.catch(() => {});
-}
-
-window.addEventListener('load', () => setupHero(), { once: true });
-mobileMq.addEventListener('change', setupHero);
-reduceMq.addEventListener('change', setupHero);
-document.addEventListener('visibilitychange', () => {
-  if (!heroVideo.src || reduceMq.matches) return;
-  if (document.hidden) heroVideo.pause();
-  else heroVideo.play().catch(() => {});
-});
-
 const reel = document.getElementById('showreel');
 const reelFallback = document.querySelector('.reel-fallback');
 

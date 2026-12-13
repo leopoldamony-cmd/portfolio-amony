@@ -95,7 +95,6 @@
           <source srcset="/img/hero-desktop_1920x1080.webp" type="image/webp">
           <img src="/img/hero-desktop_1920x1080.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
         </picture>
-        <video id="hero-video" muted loop playsinline autoplay disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
         <div class="hero-scrim"></div>
       </div>
       <div class="hero-content">
@@ -117,27 +116,6 @@
       </div>
     </section>
 
-    <section aria-labelledby="reel-heading">
-      <div class="wrap reveal">
-        <div class="sec-head">
-          <p class="kicker">Showreel</p>
-          <h2 id="reel-heading" data-en="A few seconds of the work">Quelques secondes de travail</h2>
-          <p class="lede" data-en="Posters, identities, thumbnails and editing, with the sound on.">Affiches, identités, miniatures et montage, avec le son.</p>
-        </div>
-        <div class="reel-wrap">
-          <div class="reel">
-            <picture class="reel-fallback">
-              <source media="(max-width: 767px)" srcset="/video/poster-9x16.jpg">
-              <img src="/video/poster-16x9.jpg" alt="" width="1280" height="720" decoding="async">
-            </picture>
-            <video id="showreel" controls playsinline preload="none" controlsList="nodownload" aria-labelledby="reel-label"></video>
-          </div>
-        </div>
-        <p id="reel-label" class="reel-note" data-en="Twenty-two seconds, with sound.">Vingt-deux secondes, avec le son.</p>
-        <noscript><p class="reel-note">Activez JavaScript pour lire la vidéo. / Enable JavaScript to play the video.</p></noscript>
-      </div>
-    </section>
-
     <section id="travaux" aria-labelledby="work-heading">
       <div class="wrap reveal">
         <div class="sec-head">
@@ -145,6 +123,25 @@
           <h2 id="work-heading" data-en="Selected pieces">Pièces choisies</h2>
           <p class="lede" data-en="Posters, identities, thumbnails and covers. Commissions and personal projects.">Affiches, identités, miniatures et pochettes. Commandes et projets personnels.</p>
         </div>
+        <div class="reel-feature" id="showreel-bloc" role="group" aria-labelledby="reel-heading">
+          <div class="sec-head">
+            <p class="kicker">Showreel</p>
+            <h3 id="reel-heading" data-en="A few seconds of the work">Quelques secondes de travail</h3>
+            <p class="lede" data-en="Posters, identities, thumbnails and editing, with the sound on.">Affiches, identités, miniatures et montage, avec le son.</p>
+          </div>
+          <div class="reel-wrap">
+            <div class="reel">
+              <picture class="reel-fallback">
+                <source media="(max-width: 767px)" srcset="/video/poster-9x16.jpg">
+                <img src="/video/poster-16x9.jpg" alt="" width="1280" height="720" decoding="async">
+              </picture>
+              <video id="showreel" controls playsinline preload="none" controlsList="nodownload" aria-labelledby="reel-label"></video>
+            </div>
+          </div>
+          <p id="reel-label" class="reel-note" data-en="Twenty-two seconds, with sound.">Vingt-deux secondes, avec le son.</p>
+          <noscript><p class="reel-note">Activez JavaScript pour lire la vidéo. / Enable JavaScript to play the video.</p></noscript>
+        </div>
+
         <div class="filters" role="group" aria-label="Catégories" data-aria-en="Categories">
           <button class="filter" type="button" data-filter="all" aria-pressed="true" data-en="All">Tous</button>
           <button class="filter" type="button" data-filter="affiches" aria-pressed="false" data-en="Posters">Affiches</button>
@@ -298,7 +295,7 @@
         <div class="tool-group case-tools">
           <h3 data-en="Project management tools">Outils de gestion de projet</h3>
           <ul class="tool-list">
-            <li>Notion</li><li>Trello</li><li>ClickUp</li><li>Asana</li><li>Miro</li><li>Google Workspace</li><li>Slack</li>
+            <li>Notion</li><li>Google Workspace</li><li>Slack</li>
           </ul>
         </div>
         <div class="hero-actions">
@@ -356,32 +353,12 @@
         <div class="tools" id="outils">
           <div class="sec-head">
             <p class="kicker" data-en="Tools">Outils</p>
-            <h3 data-en="What I open for the job">Ce que j'ouvre selon le projet</h3>
+            <h3 data-en="The tools I use">Les outils que j'utilise</h3>
           </div>
-          <div class="tool-group">
-            <h3 data-en="Project management">Gestion de projet</h3>
-            <ul class="tool-list">
-              <li>Notion</li><li>Trello</li><li>ClickUp</li><li>Asana</li><li>Miro</li><li>Google Workspace</li><li>Slack</li>
-            </ul>
-          </div>
-          <div class="tool-group">
-            <h3>Community management</h3>
-            <ul class="tool-list">
-              <li>Meta Business Suite</li><li>Buffer</li><li>X</li><li>Discord</li><li>Canva</li>
-            </ul>
-          </div>
-          <div class="tool-group">
-            <h3 data-en="Graphic design">Graphisme</h3>
-            <ul class="tool-list">
-              <li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Canva</li>
-            </ul>
-          </div>
-          <div class="tool-group">
-            <h3 data-en="Editing and motion">Montage et motion</h3>
-            <ul class="tool-list">
-              <li>CapCut</li><li>Premiere Pro</li><li>DaVinci Resolve</li><li>After Effects</li>
-            </ul>
-          </div>
+          <ul class="tool-list tool-list-all" aria-label="Outils" data-aria-en="Tools">
+            <li>Notion</li><li>Google Workspace</li><li>Slack</li><li>X</li><li>Discord</li><li>Canva</li><li>Figma</li>
+            <li>Photoshop</li><li>CapCut</li><li>GitHub</li><li>ChatGPT</li><li>Claude</li><li>Gemini</li>
+          </ul>
         </div>
       </div>
     </section>
