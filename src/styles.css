@@ -1241,3 +1241,136 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); letter-spacing: -0.04em; line-heig
 .card { margin-bottom: 1.25rem; border-radius: 20px; }
 .card-body { padding: 1rem 1.1rem 1.15rem; }
 .card-title { font-size: 1.22rem; }
+
+/* ---------- Preview: glass cards, tool logos, final CTA ---------- */
+/* Glass: translucent fallback first, backdrop blur only where supported */
+.card {
+  background: rgba(18, 18, 31, 0.92);
+  border-color: rgba(244, 246, 255, 0.09);
+}
+.tool-list.tool-list-all li {
+  background: rgba(18, 18, 31, 0.9);
+  border-color: rgba(244, 246, 255, 0.09);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012) 45%), rgba(18, 18, 31, 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(14px) saturate(1.25);
+  }
+  .tool-list.tool-list-all li {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015) 50%), rgba(18, 18, 31, 0.5);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+  }
+}
+.card:hover {
+  background-color: rgba(27, 27, 46, 0.62);
+  border-color: rgba(0, 200, 255, 0.45);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 200, 255, 0.14),
+    0 0 34px rgba(0, 200, 255, 0.12),
+    0 0 60px rgba(122, 44, 255, 0.12);
+}
+.tool-list.tool-list-all li:hover {
+  border-color: rgba(0, 200, 255, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 22px rgba(0, 200, 255, 0.14), 0 0 40px rgba(122, 44, 255, 0.12);
+}
+
+/* Tool logos */
+.tool-list.tool-list-all li { gap: 0.7rem; }
+.tool-list.tool-list-all li::before { display: none; }
+.tool-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  fill: #C9D0EE;
+  transition: fill 0.2s ease, transform 0.2s ease;
+}
+.tool-list.tool-list-all li:hover .tool-icon { fill: var(--primary-hover); }
+.tool-icon.tool-letter rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  color: #8C95BC;
+}
+.tool-icon.tool-letter text {
+  fill: #C9D0EE;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tool-list.tool-list-all li:hover .tool-icon.tool-letter text { fill: var(--primary-hover); }
+
+/* Final CTA */
+.final-cta-inner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(2.4rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+  border-radius: 28px;
+  border: 1px solid rgba(244, 246, 255, 0.1);
+  background:
+    radial-gradient(520px 260px at 15% 0%, rgba(0, 200, 255, 0.16), transparent 65%),
+    radial-gradient(560px 280px at 90% 100%, rgba(122, 44, 255, 0.22), transparent 65%),
+    radial-gradient(360px 200px at 60% 110%, rgba(230, 43, 208, 0.10), transparent 70%),
+    rgba(18, 18, 31, 0.85);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .final-cta-inner {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+.final-cta-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.85), rgba(230, 43, 208, 0.75), transparent);
+}
+.final-cta .kicker { justify-content: center; }
+.final-cta h2 {
+  margin: 0.8rem auto 0;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.final-cta-text {
+  margin: 1.1rem auto 0;
+  max-width: 36rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.final-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.9rem;
+}
+.final-cta-actions .btn { min-width: 13rem; }
+.final-cta-mail {
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(169, 176, 204, 0.35);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.final-cta-mail .final-cta-addr { color: var(--text); font-weight: 600; }
+.final-cta-mail:hover { color: var(--primary-hover); border-bottom-color: var(--primary); }
+.final-cta-mail:hover .final-cta-addr { color: var(--primary-hover); }
+
+.final-cta-mail .final-cta-addr { white-space: nowrap; }
+@media (max-width: 560px) {
+  .final-cta-mail { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-icon { transition: none; }
+}
