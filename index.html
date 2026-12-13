@@ -6,8 +6,8 @@
   <title data-en="AMONY Léopold Junior — Graphic design & video editing">AMONY Léopold Junior — Graphisme & montage vidéo</title>
   <meta name="description" content="AMONY Léopold Junior pilote vos projets numériques et crée des visuels et des vidéos qui donnent envie de cliquer.">
   <meta name="author" content="AMONY Léopold Junior">
-  <meta name="theme-color" content="#171412">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#FAF0E4">
+  <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="WOM5fH10KhPcb0uliVv1sIL0PBLhxGZBwNImTVNfJ84" />
@@ -34,7 +34,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Anton&family=Allura&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
   <script>
     document.documentElement.classList.remove('no-js');
@@ -88,27 +88,38 @@
 
   <main id="contenu">
     <section class="hero" id="accueil" aria-labelledby="hero-title">
-      <div class="hero-media">
-        <picture>
-          <source media="(max-width: 767px)" srcset="/img/calm-a-mobile_1080x1350.webp" type="image/webp">
-          <source media="(max-width: 767px)" srcset="/img/calm-a-mobile_1080x1350.jpg" type="image/jpeg">
-          <source srcset="/img/calm-a-desktop_1920x1080.webp" type="image/webp">
-          <img src="/img/calm-a-desktop_1920x1080.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="hero-scrim"></div>
+      <aside class="hero-rail" aria-hidden="true">
+        <svg class="rail-star" viewBox="0 0 32 32" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2M26.6 5.4 5.4 26.6"/><path d="M16 8v16M8 16h16" stroke-width="1"/></g></svg>
+        <p class="rail-text"><span data-en="Visual creation &amp; digital projects">Création visuelle &amp; projets digitaux</span></p>
+        <div class="rail-block">
+          <span class="rail-line"></span>
+          <p class="rail-note"><span data-en="Available for new projects">Disponible pour de nouveaux projets</span></p>
+        </div>
+      </aside>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div>
+        <div class="art-arc"></div>
+        <div class="art-stripes"></div>
+        <div class="art-mono-wrap">
+          <div class="art-badge"><span class="art-mono">LA</span></div>
+          <p class="art-label" translate="no"><strong>AMONY</strong><span>Léopold Junior</span></p>
+        </div>
       </div>
+      <p class="hero-role">
+        <span data-en="Digital project lead">Chef de projet numérique</span>
+        <span data-en="Graphic design &amp; video editing">Graphisme &amp; montage vidéo</span>
+      </p>
       <div class="hero-content">
-        <p class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-en="Available for new projects">Disponible pour de nouveaux projets</span></p>
         <h1 id="hero-title">
-          <span class="h1-name" translate="no">AMONY</span>
-          <span class="h1-sub grad-text" translate="no">Léopold Junior</span>
+          <span class="sr-only" translate="no">AMONY Léopold Junior</span>
+          <span class="h1-vis" aria-hidden="true" translate="no">
+            <span class="h1-name">AMONY</span>
+            <span class="h1-sub">Léopold Junior</span>
+          </span>
         </h1>
-        <p class="hero-role">
-          <span data-en="Digital project lead">Chef de projet numérique</span>
-          <span data-en="Graphic design &amp; video editing">Graphisme &amp; montage vidéo</span>
-        </p>
-        <p class="alias" translate="no">alias Kários</p>
+        <span class="hero-rule" aria-hidden="true"></span>
         <p class="hook" data-en="I manage your digital projects and create visuals and videos that make people want to click.">Je pilote vos projets numériques et je crée des visuels et des vidéos qui donnent envie de cliquer.</p>
+        <p class="alias" translate="no"><span class="alias-lab">alias</span><span class="sig">Kários</span><svg class="sig-flourish" viewBox="0 0 170 34" aria-hidden="true" focusable="false"><path d="M3 24C28 6 46 32 74 15S126 7 166 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M96 27c18-6 40-6 66-1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#travaux"><span data-en="See my work">Voir mes projets</span><span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#contact"><span data-en="Contact me">Me contacter</span></a>
@@ -583,9 +594,14 @@
     </section>
   </main>
 
-  <footer class="site-footer wrap">
-    <p>© 2026 AMONY Léopold Junior</p>
-    <a href="#accueil" data-en="Back to top">Haut de page</a>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-script" data-en="Let's collaborate.">Travaillons ensemble.</p>
+      <div class="footer-row">
+        <p>© 2026 AMONY Léopold Junior</p>
+        <a href="#accueil" data-en="Back to top">Haut de page</a>
+      </div>
+    </div>
   </footer>
 
   <dialog id="lightbox" aria-labelledby="lb-title">
